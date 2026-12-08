@@ -1,0 +1,12 @@
+,value
+Question,"Average daily variance of SPY over the next 5 trading days, used to size a 15%-target portfolio"
+Data vintage,Yahoo Finance download cached in data/raw_spy_vix_irx.csv (2000-01-03 to 2025-11-28)
+Target / proxy,"log of mean Garman-Klass + overnight variance, t+1..t+H (direct forecast)"
+Loss functions,"QLIKE (primary), MSE, OOS R2 vs training mean; Diebold-Mariano with Newey-West (lag H)"
+Validation,"expanding-window walk-forward, OOS 2008-2025, 5-day embargo"
+Refit schedule,"every January, all models; hyperparameters re-tuned by purged time-series CV (LightGBM) / embargoed holdout (LSTM)"
+Selected model,HAR-X
+Benchmarks,"no-change (Naive), EWMA (RiskMetrics), HAR, HAR-X, GJR-GARCH, Random Forest, Buy & Hold, Lecture 5 regime rule"
+Known weaknesses,noisy daily OHLC proxy; single asset; linear 2 bps costs; leverage financed at T-bill rate
+Next review,"2026-01 refit, or earlier if 63-day QLIKE exceeds the HAR benchmark by >20%"
+Software,"python 3.13.18, numpy 2.4.6, pandas 2.2.3, lightgbm 4.6.0, torch 2.14.1+cpu, arch 9.0.0, statsmodels 0.15.0, scipy 1.16.3, matplotlib 3.10.0"

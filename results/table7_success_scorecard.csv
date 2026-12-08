@@ -1,0 +1,6 @@
+model,S1 accuracy vs HAR & HAR-X,S2 Sharpe CI > 0,S3 ΔCE > 0 (incl. 10 bps),S4 risk tracking,S5 stability
+Random Forest,False,False,False,False,False
+LightGBM,False,False,False,False,False
+LightGBM-mono,False,False,False,False,False
+Ensemble,False,False,False,False,True
+LSTM,False,False,False,False,False
