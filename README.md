@@ -45,4 +45,4 @@ Runtime: about 5–10 minutes on a Colab CPU. Set `RUN_LSTM = False` for a quick
 Daily variance is estimated from OHLC prices (Garman–Klass plus the squared overnight return). The target is the log of the average variance over the next 5 trading days. Seven models are evaluated in an expanding-window walk-forward design: they are refitted each January from 2008 to 2025, with a 5-day embargo between training and test data. Hyperparameters are re-tuned at every refit on training data only, using purged time-series CV for LightGBM and an embargoed validation block for the LSTM. Forecast accuracy is assessed with QLIKE and Diebold–Mariano tests. Economic value is assessed with a 15%-target volatility-targeting strategy that includes 2 bps transaction costs and financing at the T-bill rate. Results are reported as Sharpe ratio, risk-tracking error and certainty-equivalent return (γ = 5).
 
 ## Use of generative AI
-*(Fill in: which tools you used and for what, as required by Section 6 of the course guidelines.)*
+I used Claude to help me write and debug the code, draft the manuscript and slides. I ran the analysis myself and reviewed all results.
