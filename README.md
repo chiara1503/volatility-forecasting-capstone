@@ -1,18 +1,22 @@
 # Forecasting Equity Volatility with Machine Learning
 ### Economic value for a volatility-targeting S&P 500 portfolio — AI for Finance Capstone (Type A)
 
-This project tests whether machine-learning forecasts of SPY volatility (LightGBM, LSTM, forecast ensemble) beat the industry-standard HAR and GJR-GARCH models. It measures the gain both statistically and in economic terms, through a volatility-targeting portfolio.
+This project tests whether machine-learning forecasts of SPY volatility (random forest, LightGBM with and without monotonic constraints, LSTM, forecast ensemble) beat classical models (Naive, EWMA, HAR, HAR-X, GJR-GARCH). It measures the gain both statistically and in economic terms, through a volatility-targeting portfolio.
 
 ## How to reproduce
-**Google Colab (recommended):** open `AI_Finance_Capstone_Volatility.ipynb` in Colab and choose *Runtime → Run all* (about 5–10 minutes on CPU, including the LSTM).
+**Google Colab (recommended):** [Open the notebook in Colab](https://colab.research.google.com/github/chiara1503/volatility-forecasting-capstone/blob/main/AI_Finance_Capstone_Volatility.ipynb), then choose *Runtime → Run all*. It takes about 15–30 minutes on a free Colab CPU (`FAST_MODE = True`, the setting used for the manuscript).
 
 **Locally:**
 ```bash
+git clone https://github.com/chiara1503/volatility-forecasting-capstone.git
+cd volatility-forecasting-capstone
 pip install -r requirements.txt
 jupyter nbconvert --to notebook --execute AI_Finance_Capstone_Volatility.ipynb
 ```
 
-On the first run, the notebook downloads SPY, ^VIX and ^IRX from Yahoo Finance (2000-01-01 to 2025-11-28) and caches them in `data/raw_spy_vix_irx.csv`. **That CSV is committed to this repository**, so later runs use exactly the same data even if Yahoo revises its history. All random seeds are fixed.
+**Data.** The exact data used in the manuscript (SPY, ^VIX and ^IRX from Yahoo Finance, 2000-01-03 to 2025-11-28) is saved in `data/raw_spy_vix_irx.csv`. The notebook loads this file, from the local folder or directly from this repository when opened in Colab, so every run reproduces the reported numbers even if Yahoo revises its history. All random seeds are fixed.
+
+The notebook in this repository already contains the outputs of the run reported in the manuscript, so the results can be read without running it.
 
 ## Map from manuscript to code
 Each table and figure in the manuscript is written by one notebook section:
